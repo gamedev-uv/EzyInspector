@@ -20,6 +20,26 @@ namespace UV.EzyInspector.Editors
         {
             _visibleIcon = EditorGUIUtility.IconContent("scenevis_visible_hover@2x").image;
             _notVisibleIcon = EditorGUIUtility.IconContent("SceneViewVisibility@2x").image;
+            UpdateComponents();
+        }
+
+        private void UpdateComponents()
+        {
+            ComponentHider hider = target as ComponentHider;
+            Component[] components = hider.GetComponents<Component>();
+            for (int i = 0; i < components.Length; i++)
+            {
+                Component component = components[i];
+                if (component == hider) continue;
+
+                bool isHidden = hider.HiddenComponents?.Contains(component) ?? false;
+                if (isHidden)
+                    hider.HideComponent(component, false);
+                else
+                    hider.UnHideComponent(component, false);
+
+                serializedObject.Update();
+            }
         }
 
         public override void OnInspectorGUI()
