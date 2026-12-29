@@ -325,8 +325,11 @@ namespace UV.EzyInspector.Editors
             {
                 if (member.HasAttribute<SerializeReference>())
                     propertyUpdated = EditorGUILayout.PropertyField(property, true);
+
+#if UNITY_2021_1_OR_NEWER
                 else if (member.ElementType.GetCustomAttribute<UsePropertyDrawer>() == null)
                     propertyUpdated = DrawCollection(property, member, disabled);
+#endif
             }
             else
             {

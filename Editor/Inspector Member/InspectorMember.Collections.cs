@@ -52,6 +52,7 @@ namespace UV.EzyInspector.Editors
                 var element = MemberProperty.GetArrayElementAtIndex(i);
                 try
                 {
+#if UNITY_2022_1_OR_NEWER
                     object value = element.propertyType == SerializedPropertyType.ManagedReference ?
                                    element.managedReferenceValue :
                                    element.boxedValue;
@@ -62,6 +63,7 @@ namespace UV.EzyInspector.Editors
                     };
 
                     members.Add(elementMember);
+#endif
                 }
                 catch (Exception exception)
                 {
