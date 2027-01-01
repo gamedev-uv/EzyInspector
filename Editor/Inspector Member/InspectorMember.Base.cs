@@ -215,7 +215,7 @@ namespace UV.EzyInspector.Editors
             // clear cache
             if (Event.current != null && Event.current.type == EventType.Layout)
                 _cachedDrawableMembers = null;
-            
+
             if (!IsSearchableType(MemberType))
             {
                 if (Instance != null && !Instance.Equals(rootObject.Instance))
@@ -259,8 +259,14 @@ namespace UV.EzyInspector.Editors
                 //If found find all under its children
                 drawableMembers.Add(member);
                 drawableMembers.AddRange(member.GetDrawableMembers(rootObject, serializedObject, includeMethods));
+                member.InitializeInlineToggle(rootObject);
             }
 
+            HashSet<InspectorMember> toggleMembers = drawableMembers.Select(x => x.InlineToggleMember)
+                                                                    .Where(x => x != null)
+                                                                    .ToHashSet();
+
+            drawableMembers.RemoveAll(x => toggleMembers.Contains(x));
             _cachedDrawableMembers = drawableMembers.ToArray();
             return _cachedDrawableMembers;
         }

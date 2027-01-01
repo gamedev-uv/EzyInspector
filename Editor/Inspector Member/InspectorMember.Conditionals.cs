@@ -17,6 +17,9 @@ namespace UV.EzyInspector.Editors
         /// </summary>
         public InspectorMember ShowIfMember { get; private set; }
 
+        public InlineToggleAttribute InlineToggleInstance { get; private set; }
+        public InspectorMember InlineToggleMember { get; private set; }
+
         /// <summary>
         /// Initialized the info about the show if attribute if present on the member
         /// </summary>
@@ -27,6 +30,13 @@ namespace UV.EzyInspector.Editors
             ShowIfInstance = showIf;
             ShowIfMember = rootMember.FindMember<InspectorMember>(showIf.PropertyName, true);
             IsShowIfDependent = ShowIfMember != null;
+        }
+
+        public void InitializeInlineToggle(InspectorMember root)
+        {
+            if (!TryGetAttribute(out InlineToggleAttribute inlineToggle)) return;
+            InlineToggleInstance = inlineToggle;
+            InlineToggleMember = root.FindMember<InspectorMember>(inlineToggle.ToggleVariableName, true);
         }
     }
 }

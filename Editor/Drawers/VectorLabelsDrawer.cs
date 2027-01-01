@@ -4,14 +4,14 @@ using UnityEngine;
 namespace UV.EzyInspector.Editors
 {
     /// <summary>
-    /// Draws vector fields along with their custom labels, set by <see cref="VectorLabels"/>
+    /// Draws vector fields along with their custom labels, set by <see cref="VectorLabelsAttribute"/>
     /// </summary>
-    [CustomPropertyDrawer(typeof(VectorLabels))]
+    [CustomPropertyDrawer(typeof(VectorLabelsAttribute))]
     public class VectorLabelsDrawer : PropertyDrawer
     {
         public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
         {
-            VectorLabels labels = attribute as VectorLabels;
+            VectorLabelsAttribute labels = attribute as VectorLabelsAttribute;
 
             GUIContent[] guiLabels = new GUIContent[] { new(labels.LabelX), new(labels.LabelY), new(labels.LabelZ) , new(labels.LabelW)};
             switch (property.propertyType)

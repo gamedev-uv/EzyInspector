@@ -204,8 +204,7 @@ namespace UV.EzyInspector.Editors
         {
             if (rootMember == null) return false;
             var members = rootMember.GetDrawableMembers(RootMember, serializedObject, includeMethods);
-            if (includeSelf)
-                members = members.Append(rootMember).ToArray();
+            if (includeSelf) members = members.Append(rootMember).ToArray();
 
             return DrawSerializedMembers(rootMember, members);
         }
@@ -245,6 +244,27 @@ namespace UV.EzyInspector.Editors
 
                     if (showIf.HideMode == HideMode.ReadOnly)
                         member.IsReadOnly = !canShow;
+                }
+
+                if (member.InlineToggleInstance != null)
+                {
+                    bool toggleValue = member.InlineToggleMember.GetValue<bool>();
+                    using (new EditorGUILayout.HorizontalScope())
+                    {
+                        bool newValue = EditorGUILayout.Toggle(toggleValue, GUILayout.Width(16));
+                        if (newValue != toggleValue)
+                        {
+                            EditorUtility.SetDirty(target);
+                            toggleValue = newValue;
+                            member.InlineToggleMember.SetValue(toggleValue);
+                        }
+
+                        EditorGUI.BeginDisabledGroup(!toggleValue);
+                        if (DrawMember(member)) updated = true;
+                        EditorGUI.EndDisabledGroup();
+                    }
+
+                    continue;
                 }
 
                 //If the member has the EditMode Attribute draw it accordingly 
